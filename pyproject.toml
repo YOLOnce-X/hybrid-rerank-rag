@@ -1,6 +1,6 @@
 [project]
-name = "hybrid-rerank-rag"
-version = "0.1.0"
+name = "rag-agent"
+version = "0.2.0"
 description = "Hybrid RAG QA: dense + BM25 sparse retrieval → gte-rerank-v2 reranking → DeepSeek generation, on Milvus Standalone."
 readme = "README.md"
 authors = [

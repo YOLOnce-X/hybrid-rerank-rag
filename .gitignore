@@ -23,3 +23,7 @@ resources/images/
 
 # Jupyter
 .ipynb_checkpoints/
+
+# 用户自己的文档（PDF / Markdown），不提交
+resources/*
+!resources/.gitkeep

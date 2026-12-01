@@ -1,6 +1,5 @@
 import os
 from pathlib import Path
-
 from dotenv import load_dotenv
 from mineru import MinerU
 
@@ -8,7 +7,6 @@ load_dotenv()
 
 # 本文件在 src/rag_agent/loaders/ 下，往上 3 级是项目根 RAG_Agent/
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
-
 
 def extract_pdf_to_markdown(
     pdf_path: str | Path,
@@ -32,9 +30,16 @@ def extract_pdf_to_markdown(
     result.save_markdown(str(md_path), with_images=False)
     return str(md_path)
 
+def convert_all_pdfs(dir_path: str | Path):
+    pdfs = sorted(Path(dir_path).glob("*.pdf")) #拿到所有PDF
+    for pdf in pdfs:  # ② 逐个转
+        try:
+            if pdf.with_suffix(".md").exists():
+                continue
+        except Exception as e:
+            print(f"失败: {pdf.name} —— {e}")
+
 
 if __name__ == "__main__":
-    pdf = PROJECT_ROOT / "resources" / "ReAct.pdf"
-    md = PROJECT_ROOT / "resources" / "ReAct.md"
-    output = extract_pdf_to_markdown(pdf, md)
-    print(f"已解析并保存: {output}")
+    convert_all_pdfs(PROJECT_ROOT / "resources")
+
