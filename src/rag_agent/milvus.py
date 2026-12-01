@@ -9,15 +9,18 @@ collection_name = "collection_01"
 
 def create_collection():
     schema = client.create_schema(
-        auto_id=True,
+        auto_id=False,
         enable_dynamic_field = True
     )
     # Schema field
-    schema.add_field("id", DataType.INT64, is_primary=True)
+    schema.add_field("id", DataType.VARCHAR, max_length=256, is_primary=True)
     schema.add_field("dense_vector", DataType.FLOAT_VECTOR, dim=1024)
     schema.add_field("sparse_vector", DataType.SPARSE_FLOAT_VECTOR)
     schema.add_field("h2", DataType.VARCHAR, max_length=512)
     schema.add_field("source", DataType.VARCHAR, max_length=256)
+    schema.add_field("doc_id", DataType.VARCHAR, max_length=128)
+    schema.add_field("title", DataType.VARCHAR, max_length=512)
+    schema.add_field("page", DataType.INT64)
     schema.add_field("content",
                      DataType.VARCHAR,
                      max_length=65535,
@@ -69,8 +72,13 @@ def create():
         return
     create_collection()
 
-def insert(data):
-    return client.insert(collection_name=collection_name, data=data)
+def upsert(data):
+    return client.upsert(collection_name=collection_name, data=data)
+
+def list_documents():
+    """返回知识库里所有文档的 doc_id（去重、排序）。"""
+    rows = client.query(collection_name, filter='', output_fields=['doc_id'], limit=10000)
+    return sorted({r['doc_id'] for r in rows})
 
 if __name__ == "__main__":
     create()
